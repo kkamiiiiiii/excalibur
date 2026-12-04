@@ -4,7 +4,7 @@ WORKDIR /app
 
 COPY . .
 
-# Inicjalizuje moduł Go, pobiera zależności i buduje plik wykonywalny z bieżącego folderu (.)
-RUN go mod init excalibur || true && go mod tidy && go build -o Excalibur .
+# Wchodzimy do folderu src i tam budujemy aplikację
+RUN cd src && go build -o /Excalibur
 
-CMD [ "./Excalibur" ]
+CMD [ "/Excalibur" ]
